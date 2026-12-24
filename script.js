@@ -53,10 +53,11 @@ if ("IntersectionObserver" in window) {
   revealNodes.forEach((node) => node.classList.add("is-visible"));
 }
 
-// Interactive Roofing Sheet colour selector
+// Interactive Roofing Sheet colour selector (live photo + accent update)
 const swatches = document.querySelectorAll(".swatch-picker .swatch");
 const swatchLabel = document.getElementById("swatchLabel");
 const roofingAccentBar = document.getElementById("roofingAccentBar");
+const roofingPreviewImg = document.getElementById("roofingPreviewImg");
 
 swatches.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -70,12 +71,17 @@ swatches.forEach((btn) => {
 
     const colorName = btn.dataset.colorName;
     const colorHex = btn.dataset.colorHex;
+    const colorImg = btn.dataset.colorImg;
 
     if (swatchLabel && colorName) {
       swatchLabel.textContent = colorName;
     }
     if (roofingAccentBar && colorHex) {
       roofingAccentBar.style.backgroundColor = colorHex;
+    }
+    if (roofingPreviewImg && colorImg) {
+      roofingPreviewImg.src = colorImg;
+      roofingPreviewImg.alt = `${colorName} colour-coated roofing sheets`;
     }
   });
 });
