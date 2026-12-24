@@ -72,7 +72,7 @@ swatches.forEach((btn) => {
     const colorHex = btn.dataset.colorHex;
 
     if (swatchLabel && colorName) {
-      swatchLabel.textContent = `Shown: ${colorName}`;
+      swatchLabel.textContent = colorName;
     }
     if (roofingAccentBar && colorHex) {
       roofingAccentBar.style.backgroundColor = colorHex;
