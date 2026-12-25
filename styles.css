@@ -928,8 +928,8 @@ p {
 
 /* Product-Wise Brands Showcase */
 .brands-block {
-  margin-top: 24px;
-  padding: 20px 16px;
+  margin-top: 26px;
+  padding: 22px 16px;
   background: linear-gradient(135deg, #fffdf4 0%, #f8fbff 55%, #f6fef9 100%);
   border: 1.5px solid #dbeafe;
   border-top: 4px solid var(--blue);
@@ -939,53 +939,60 @@ p {
 
 .brands-header {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .brands-title {
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 700;
   color: var(--text-dark);
 }
 
-.brand-groups-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.brand-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.brand-group-card {
-  background-color: var(--bg-white);
-  border-radius: 12px;
-  padding: 14px;
+.brand-subpanels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.brand-group-panel {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  padding: 16px;
   border: 1.5px solid #e2e8f0;
-  border-left: 4px solid var(--red);
+  border-top: 4px solid var(--red);
   box-shadow: var(--shadow-sm);
 }
 
-.bg-card-red {
-  border-left-color: var(--red);
+.panel-red {
+  border-top-color: var(--red);
 }
 
-.bg-card-blue {
-  border-left-color: var(--blue);
+.panel-blue {
+  border-top-color: var(--blue);
 }
 
-.bg-card-green {
-  border-left-color: var(--green);
+.panel-green {
+  border-top-color: var(--green);
 }
 
 .bg-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .bg-title {
   font-family: "Outfit", sans-serif;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-dark);
 }
@@ -993,23 +1000,100 @@ p {
 .bg-tag {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
 .bg-tag-red {
   background-color: var(--red-soft);
   color: var(--red);
+  border: 1px solid #fecaca;
 }
 
 .bg-tag-blue {
   background-color: var(--blue-soft);
   color: var(--blue);
+  border: 1px solid #bfdbfe;
 }
 
 .bg-tag-green {
   background-color: var(--green-soft);
   color: var(--green);
+  border: 1px solid #bbf7d0;
+}
+
+.logo-wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.logo-tile {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logo-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 22px rgba(30, 41, 59, 0.09);
+}
+
+.logo-tile-highlight {
+  background: linear-gradient(180deg, #fffdf2 0%, #ffffff 100%);
+  border-color: var(--gold);
+}
+
+.logo-tile img {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-wordmark {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+
+.logo-name {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.logo-name small {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.own-mfg-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.own-mfg-title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green);
+  margin-bottom: 8px;
 }
 
 .bg-chips {
@@ -1025,7 +1109,7 @@ p {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-family: "Outfit", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-dark);
 }
@@ -1627,6 +1711,18 @@ p {
 
 /* Tablet */
 @media (min-width: 600px) {
+  .logo-wall {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .logo-wall-pipes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .logo-wall-screws {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .gallery-card {
     flex: 0 0 46%;
   }
@@ -1722,8 +1818,9 @@ p {
     font-size: 0.9rem;
   }
 
-  .brand-groups-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .logo-tile img,
+  .brand-wordmark {
+    height: 44px;
   }
 
   .reasons-grid {
@@ -1783,5 +1880,23 @@ p {
   .js-ready [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand-subpanels {
+    grid-template-columns: 1.45fr 0.85fr;
+  }
+
+  .logo-wall {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .logo-wall-pipes {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .logo-wall-screws {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
