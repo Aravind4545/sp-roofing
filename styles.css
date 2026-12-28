@@ -1799,9 +1799,28 @@ p {
   gap: 16px;
 }
 
-.gallery-grid .gallery-card {
+.home-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gallery-grid .gallery-card,
+.home-gallery-grid .gallery-card {
   flex: initial;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-gallery-grid .gallery-card img {
+  aspect-ratio: 4 / 3;
+}
+
+.home-gallery-grid .gallery-caption {
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  text-align: center;
 }
 
 .gallery-card[hidden] {
@@ -2160,7 +2179,14 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .gallery-grid {
+  .gallery-grid,
+  .home-gallery-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .home-gallery-grid .gallery-caption {
+    font-size: 0.9rem;
+    padding: 10px 12px;
   }
 }
