@@ -35,7 +35,7 @@ if (menuToggle && mobileNav) {
 // Scroll-triggered staggered reveal animations
 const revealNodes = document.querySelectorAll("[data-reveal]");
 
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && revealNodes.length) {
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -45,7 +45,7 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
   );
 
   revealNodes.forEach((node) => observer.observe(node));
@@ -86,11 +86,12 @@ swatches.forEach((btn) => {
   });
 });
 
-// Gallery horizontal scroll controls & lightbox viewer
+// Gallery category filters, horizontal scroll controls & lightbox viewer
 const galleryTrack = document.getElementById("galleryTrack");
 const galleryPrev = document.getElementById("galleryPrev");
 const galleryNext = document.getElementById("galleryNext");
 const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
+const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
@@ -112,10 +113,26 @@ if (galleryTrack && galleryPrev && galleryNext) {
   });
 }
 
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter || "all";
+    filterButtons.forEach((item) => item.classList.remove("is-active"));
+    btn.classList.add("is-active");
+
+    galleryCards.forEach((card) => {
+      const cat = card.dataset.category || "all";
+      card.hidden = filter !== "all" && cat !== filter;
+    });
+  });
+});
+
+const getVisibleCards = () => galleryCards.filter((card) => !card.hidden);
+
 const showLightboxItem = (index) => {
-  if (!galleryCards.length || !lightbox || !lightboxImg) return;
-  currentIndex = (index + galleryCards.length) % galleryCards.length;
-  const card = galleryCards[currentIndex];
+  const visible = getVisibleCards();
+  if (!visible.length || !lightbox || !lightboxImg) return;
+  currentIndex = (index + visible.length) % visible.length;
+  const card = visible[currentIndex];
   const img = card.querySelector("img");
   if (!img) return;
 
@@ -125,13 +142,15 @@ const showLightboxItem = (index) => {
     lightboxCaption.textContent = card.dataset.caption || img.alt;
   }
   if (lightboxCounter) {
-    lightboxCounter.textContent = `${currentIndex + 1} / ${galleryCards.length}`;
+    lightboxCounter.textContent = `${currentIndex + 1} / ${visible.length}`;
   }
 };
 
-const openLightbox = (index) => {
+const openLightbox = (card) => {
   if (!lightbox) return;
-  showLightboxItem(index);
+  const visible = getVisibleCards();
+  const idx = visible.indexOf(card);
+  showLightboxItem(idx >= 0 ? idx : 0);
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
 };
@@ -142,8 +161,8 @@ const closeLightbox = () => {
   document.body.style.overflow = "";
 };
 
-galleryCards.forEach((card, idx) => {
-  card.addEventListener("click", () => openLightbox(idx));
+galleryCards.forEach((card) => {
+  card.addEventListener("click", () => openLightbox(card));
 });
 
 if (lightboxClose) {
