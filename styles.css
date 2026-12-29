@@ -153,43 +153,24 @@ p {
   min-width: 0;
 }
 
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 2px solid var(--gold);
-  box-shadow: 0 2px 8px rgba(217, 32, 39, 0.14);
-  transition: transform 0.25s ease;
-}
-
-.brand:hover .brand-logo {
-  transform: rotate(-6deg) scale(1.04);
-}
-
-.brand-text {
+.brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   min-width: 0;
+  flex-shrink: 1;
 }
 
-.brand-eyebrow {
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--blue);
-  line-height: 1.1;
+.brand-banner-logo {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(185, 23, 29, 0.16));
+  transition: transform 0.22s ease;
 }
 
-.brand-name {
-  font-family: "Outfit", sans-serif;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--red);
-  line-height: 1.15;
-  white-space: nowrap;
+.brand:hover .brand-banner-logo {
+  transform: scale(1.02);
 }
 
 .nav-desktop {
@@ -1587,24 +1568,23 @@ p {
   gap: 14px;
 }
 
-.footer-logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--gold);
-  flex-shrink: 0;
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.footer-name {
-  font-family: "Outfit", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--red);
+.footer-banner-logo {
+  height: 50px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(185, 23, 29, 0.14));
 }
 
 .footer-address {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -1984,8 +1964,8 @@ p {
     display: none;
   }
 
-  .brand-name {
-    font-size: 0.88rem;
+  .brand-banner-logo {
+    height: 40px;
   }
 
   .header-actions .btn-sm {
@@ -2000,13 +1980,8 @@ p {
 }
 
 @media (max-width: 355px) {
-  .brand-logo {
-    width: 34px;
-    height: 34px;
-  }
-
-  .brand-name {
-    font-size: 0.81rem;
+  .brand-banner-logo {
+    height: 36px;
   }
 
   .header-actions .btn-sm {
@@ -2017,6 +1992,10 @@ p {
 
 /* Tablet */
 @media (min-width: 600px) {
+  .brand-banner-logo {
+    height: 48px;
+  }
+
   .logo-wall {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -2050,24 +2029,11 @@ p {
 @media (min-width: 768px) {
   .header-inner {
     gap: 16px;
-    min-height: 74px;
+    min-height: 76px;
   }
 
-  .brand {
-    gap: 12px;
-  }
-
-  .brand-logo {
-    width: 48px;
-    height: 48px;
-  }
-
-  .brand-eyebrow {
-    font-size: 0.7rem;
-  }
-
-  .brand-name {
-    font-size: 1.15rem;
+  .brand-banner-logo {
+    height: 54px;
   }
 
   .btn-sm {
@@ -2203,6 +2169,10 @@ p {
 }
 
 @media (min-width: 1024px) {
+  .brand-banner-logo {
+    height: 60px;
+  }
+
   .brand-subpanels {
     grid-template-columns: 1.45fr 0.85fr;
   }
