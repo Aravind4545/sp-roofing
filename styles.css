@@ -1813,8 +1813,48 @@ p {
   flex-direction: column;
 }
 
-.home-gallery-grid .gallery-card img {
+.home-gallery-grid .gallery-card img,
+.gallery-grid .gallery-card img {
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-card {
+  position: relative;
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.95);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.gbadge-red {
+  color: var(--red);
+  border: 1px solid #fecaca;
+}
+
+.gbadge-blue {
+  color: var(--blue);
+  border: 1px solid #bfdbfe;
+}
+
+.gbadge-green {
+  color: var(--green);
+  border: 1px solid #bbf7d0;
+}
+
+.gbadge-amber {
+  color: #b45309;
+  border: 1px solid #fde68a;
 }
 
 .home-gallery-grid .gallery-caption {
